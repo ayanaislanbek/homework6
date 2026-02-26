@@ -1,11 +1,12 @@
 from rest_framework import serializers
-from django.contrib.auth.models import User
 from rest_framework.exceptions import ValidationError
+from .models import CustomUser
 
 
 class UserBaseSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=50)
     password = serializers.CharField()
+    phone_number = serializers.CharField(max_length=15)
     
 
 class UserAuthSerializer(UserBaseSerializer):
@@ -17,7 +18,7 @@ class UserCreateSerializer(UserBaseSerializer):
 
     def validate_name(self, name):
         try:
-            User.objects.get(name=name)
-        except User.DoesNotExist:
+            CustomUser.objects.get(name=name)
+        except CustomUser.DoesNotExist:
             return name
         raise ValidationError('user already exists')

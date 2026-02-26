@@ -1,18 +1,14 @@
-from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from django.contrib.auth.models import User
 from .serializers import UserCreateSerializer, UserAuthSerializer
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 from rest_framework.views import APIView
-from .models import ConfirmCode
+from .models import ConfirmCode, CustomUser
 import random
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 from rest_framework.views import APIView
-
-
 
 
 class SignupAPIView(APIView):
@@ -21,8 +17,9 @@ class SignupAPIView(APIView):
         serializer.is_valid(raise_exception=True)
         name = serializer.validated_data['name']
         password = serializer.validated_data['password']
-
-        user = User.objects.create_user(username=name, password=password, is_active=False)
+        phone_number= serializer.validated_data['phone_number']
+        user = CustomUser.objects.create_user(username=name, password=password,phone_number=phone_number,
+                                               is_active=False)
         code = random.randint(100000, 999999)
         ConfirmCode.objects.create(user=user, code=code)
 

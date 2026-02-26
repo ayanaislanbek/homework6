@@ -1,4 +1,9 @@
 from django.contrib import admin
-from .models import ConfirmCode
+from .models import ConfirmCode, CustomUser
 
 admin.site.register(ConfirmCode)
+@admin.register(CustomUser)
+class CustomUserAdmin(admin.ModelAdmin):
+    list_display = ('username', 'email', 'phone_number', 'is_staff', 'is_active')
+    search_fields = ('username', 'email', 'phone_number')
+    list_filter = ('is_staff', 'is_active')

@@ -140,3 +140,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 AUTH_USER_MODEL="user.CustomUser"
+
+
+SWAGGER_SETTINGS= {
+    'SECURITY_DEFINITIONS': {
+        'AuthToken': {
+            "type":"apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

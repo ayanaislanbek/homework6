@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import Category,Product,Review 
 from rest_framework.exceptions import ValidationError
 
+
 class CategoryListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category

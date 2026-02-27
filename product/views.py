@@ -1,11 +1,10 @@
-from rest_framework.decorators import api_view
-from rest_framework.response import Response 
-from rest_framework import status
 from .models import Category,Product,Review 
-from .serializers import (  CategoryListSerializer,  CategoryDetailSerializer,
-    ProductListSerializer, ProductDetailSerializer,
-    ReviewListSerializer, ReviewDetailSerializer)
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from common.permissions import IsOwner, IsAnonymous, CanEditSomeTime, IsModerator
+from .serializers import (CategoryListSerializer,CategoryDetailSerializer,
+    ProductListSerializer,ProductDetailSerializer,
+    ReviewListSerializer,ReviewDetailSerializer)
+
 
 
 class CategoryListCreateView(ListCreateAPIView):
@@ -24,14 +23,14 @@ class CategoryDetailView(RetrieveUpdateDestroyAPIView):
 class ProductListCreateView(ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductListSerializer
-
+    permission_classes=[IsOwner | IsAnonymous]
 
 
 class ProductDetailView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductDetailSerializer
     lookup_field = "id"
-
+    permission_classes =  [IsOwner , CanEditSomeTime | IsAnonymous | IsModerator]
 
 
 class ReviewListCreateView(ListCreateAPIView):

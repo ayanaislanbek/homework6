@@ -1,6 +1,20 @@
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 from .models import CustomUser
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token["is_staff"] = user.is_staff
+        token["birth_date"] = str(user.birth_date) if user.birth_date else None
+        return token
+    
+
 
 
 class UserBaseSerializer(serializers.Serializer):

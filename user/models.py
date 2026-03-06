@@ -6,6 +6,8 @@ from .managers import CustomUserManager
 class CustomUser(AbstractUser):
     phone_number = models.CharField(max_length=15, blank=True, null=True)
     objects = CustomUserManager()
+    birth_year = models.PositiveIntegerField(null=True, blank=True)
+
     
     REQUIRED_FIELDS = ['email', 'phone_number']
 

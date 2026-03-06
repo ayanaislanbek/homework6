@@ -1,12 +1,13 @@
 from rest_framework import serializers
 from .models import Category,Product,Review 
 from rest_framework.exceptions import ValidationError
+from common.validators import validate_age
 
 
 class CategoryListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = 'name products_count'.split()
+        fields = 'name'.split()
         
 
 
@@ -24,16 +25,13 @@ class ProductListSerializer(serializers.ModelSerializer):
         model = Product
         fields = 'title description category reviews'.split()  
 
-    def get_reviews(self, product):
-        return [i.text for i in product.reviews.all()]
-
-
 
 
 class ProductDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = '__all__'
+
 
 
 
@@ -62,6 +60,7 @@ class ProductValidateSerializer(serializers.Serializer):
     price = serializers.DecimalField(required=True, max_digits=7, decimal_places=2, min_value=1)
     category_id = serializers.IntegerField(required=True, min_value=1)
     
+
     def validate_category_id(self, category_id):
         try:
             Category.objects.get(id=category_id)
@@ -70,6 +69,12 @@ class ProductValidateSerializer(serializers.Serializer):
         return category_id
 
 
+    def validate(self, attrs):
+        user = self.context["request"].user
+        validate_age(user) 
+        return attrs
+    
+    
     
 class ReviewValidateSerializer(serializers.Serializer):
    text = serializers.CharField(required=True, min_length=10)

@@ -8,7 +8,7 @@ class CustomUser(AbstractUser):
     objects = CustomUserManager()
     birth_year = models.PositiveIntegerField(null=True, blank=True)
 
-    
+
     REQUIRED_FIELDS = ['email', 'phone_number']
 
 

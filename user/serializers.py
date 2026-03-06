@@ -4,6 +4,9 @@ from .models import CustomUser
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 
+class OAuthCodeSerializer(serializers.Serializer):
+    code = serializers.CharField()
+
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
@@ -14,7 +17,6 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["birth_date"] = str(user.birth_date) if user.birth_date else None
         return token
     
-
 
 
 class UserBaseSerializer(serializers.Serializer):
